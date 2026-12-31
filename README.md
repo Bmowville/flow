@@ -23,7 +23,7 @@ The home page counts open tasks and pipeline roles and adds up scheduled focus m
 - Unit tests (Vitest) and E2E tests (Playwright)
 
 ## Technical review path
-1. Open the live deployment and sign in with the seeded account credentials.
+1. Open the live deployment and select **Open demo workspace**. The demo account is shared, so use only sample information.
 2. Switch workspaces to confirm preferences and workspace state persist.
 3. Add or update a task, then review the activity timeline.
 4. Change an integration's saved status, then reload to confirm that the setting persists.
