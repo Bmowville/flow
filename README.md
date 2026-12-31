@@ -2,42 +2,23 @@
 
 [![CI](https://github.com/Bmowville/flow/actions/workflows/ci.yml/badge.svg)](https://github.com/Bmowville/flow/actions/workflows/ci.yml)
 
-SignalBoard is a live, full-stack productivity dashboard with database-backed workspaces, tasks, activity, and integration-status controls. It uses Next.js, Prisma, and automated build and browser checks.
+SignalBoard keeps track of tasks, activity and the time you've set aside for work. Each workspace has its own list.
 
-**Tech Stack:** Next.js App Router, TypeScript, Node.js 22, Prisma, SQLite (local) / Postgres (prod), NextAuth, Tailwind, Vitest, Playwright
+[Try the demo](https://flow-azure-beta.vercel.app/). The sign-in details are filled in. Choose **Open demo workspace**. Other visitors can see changes, so please keep personal information out of it.
 
-**Live deployment:** https://flow-azure-beta.vercel.app
+Try switching between SignalBoard HQ and Operations Hub. Add a sample task, then check the activity history. You can also search for a task. The search filters the list. The totals still cover the whole workspace.
 
-## Workspace totals
+## What the totals mean
 
-The home page counts open tasks and pipeline roles and adds up scheduled focus minutes in the selected workspace. The totals include all saved records, even when a search narrows the list below. Scheduled minutes measure planned time. The sample widgets are kept in a separate, collapsed section.
-
-## Highlights
-- Multi-tenant workspace UI with activity timeline and priority tasks
-- Workspace switcher persisted per user
-- Integration-status controls saved in the database
-- Tasks CRUD with activity logging
-- Theme toggle with persistent preference
-- Credentials sign-in is the default; GitHub OAuth appears only if configured
-- Prisma schema + seed data for v1 functionality
-- Unit tests (Vitest) and E2E tests (Playwright)
-
-## Technical review path
-1. Open the live deployment and select **Open demo workspace**. The demo account is shared, so use only sample information.
-2. Switch workspaces to confirm preferences and workspace state persist.
-3. Add or update a task, then review the activity timeline.
-4. Change an integration's saved status, then reload to confirm that the setting persists.
-5. Review the Prisma schema, seed script, Vitest tests, and Playwright smoke flow.
+The home page shows open tasks, roles in the pipeline and scheduled focus time. The minutes are what you planned. SignalBoard doesn't time your work. You can expand the sample widgets separately.
 
 ## Integration controls
 
-The integration page stores a Connected or Disconnected status for each listed service. Changing it saves the new status in the application's database and updates or clears the associated timestamp. The timestamp records the status change, not a completed data sync. These controls do not sign in to an outside service or transfer data to it.
+The integration page stores a Connected or Disconnected status for each listed service. Changing it saves the new status in the application's database and updates or clears the associated timestamp. The timestamp tells you when someone changed the setting. No account is linked and no data moves between services.
 
-## Quality signals
-- CI runs lint, typecheck, unit tests, Prisma generation, and production build.
-- Playwright coverage exercises the browser-level signed-in path.
-- Local SQLite and production Postgres schemas are split for realistic deployment setup.
-- CI checks that local SQLite and production Postgres Prisma model definitions stay in sync.
+## How it works
+
+The app uses Next.js, TypeScript, Tailwind and Prisma. It uses SQLite locally and Postgres in production. The automated checks compare the two database schemas, run Vitest, build the app and use Playwright to sign in. GitHub sign-in appears only when configured.
 
 ## Quick Start (Local)
 Use Node.js 22 (see `.nvmrc`).
@@ -124,10 +105,6 @@ Prisma production verification:
 - `vercel-build` runs `prisma migrate deploy --schema prisma/postgres/schema.prisma` via `npm run db:deploy`.
 - `DATABASE_URL` in Vercel must start with `postgresql://` or `postgres://`.
 
-## Seeded Login
-- Go to https://flow-azure-beta.vercel.app/signin
-- Use the seeded credentials shown on the sign-in page.
-
 ## Production Note
 In Vercel production, authentication uses the project's stable production domain
 from `VERCEL_PROJECT_PRODUCTION_URL`. `NEXTAUTH_URL` remains the local and preview
@@ -151,16 +128,10 @@ SignalBoard stores a sample display name in localStorage. The first-run prompt l
 ## Guided Tour + Personalization
 The Overview page includes a skippable quick tour. Restart it from Settings, and use “Clear personalization” to return to the default sample user.
 
-## Workflow Storyline
+## Shortcuts and sample data
 - Click “Load sample workspace data” on Overview to load sample data.
 - Use the command palette (Press `/` or Cmd/Ctrl+K) to jump between pages.
 - Open the “?” icon in the header for notes on workspace data, integration behavior, and the application stack.
-
-## What to try in 2 minutes
-1. Sign in and set a display name.
-2. Switch between “SignalBoard HQ” and “Operations Hub”.
-3. Open Pipeline or Momentum and load sample data if needed.
-4. Change an integration's saved status, or add a task and check the activity history.
 
 ## Architecture
 - Next.js App Router + TypeScript UI
@@ -177,5 +148,5 @@ See `docs/architecture.md` for the data model, route boundaries, and deployment 
 
 ## Screenshots
 
-![Login](https://github.com/user-attachments/assets/7905c71e-c732-4342-9081-520ce5323c0d)
+![Shared demo sign-in](docs/signalboard-demo.png)
 ![Dashboard](https://github.com/user-attachments/assets/8cf30223-0788-4229-a484-38d504d3d24a)
