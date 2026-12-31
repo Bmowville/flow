@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { ActivityTimeline } from "@/components/activity";
 import { InsightStrip } from "@/components/insights";
@@ -30,8 +30,6 @@ export function DashboardClient() {
   } = useAppShell();
 
   const [draftName, setDraftName] = useState("");
-
-  const lastUpdated = useMemo(() => new Date(), []);
 
   return (
     <>
@@ -110,8 +108,15 @@ export function DashboardClient() {
           </div>
         )}
       </section>
-      <InsightStrip lastUpdated={lastUpdated} />
-      <WidgetGrid widgets={state.widgets} />
+      <InsightStrip workspace={state} />
+      {state.widgets.length > 0 && (
+        <details>
+          <summary className="mb-3 cursor-pointer text-sm font-semibold">
+            Sample widgets
+          </summary>
+          <WidgetGrid widgets={state.widgets} />
+        </details>
+      )}
       <div className="grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
         <ActivityTimeline activity={filteredActivity} />
         <div className="flex flex-col gap-6">

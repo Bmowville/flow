@@ -30,7 +30,7 @@ export function PriorityTasks({ tasks, onCreate, onToggle, onDelete }: PriorityT
           Priority tasks
         </h2>
         <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-          Today
+          {tasks.length} shown
         </span>
       </div>
       <form className="mt-4 space-y-2" onSubmit={handleSubmit}>
@@ -62,6 +62,7 @@ export function PriorityTasks({ tasks, onCreate, onToggle, onDelete }: PriorityT
           >
             <button
               type="button"
+              aria-label={(task.completed ? "Reopen " : "Complete ") + task.title}
               onClick={() => onToggle(task.id, !task.completed)}
               className="mt-1 text-emerald-500"
             >
@@ -88,6 +89,7 @@ export function PriorityTasks({ tasks, onCreate, onToggle, onDelete }: PriorityT
             </div>
             <button
               type="button"
+              aria-label={"Delete " + task.title}
               onClick={() => onDelete(task.id)}
               className="text-slate-400 hover:text-red-500"
             >
