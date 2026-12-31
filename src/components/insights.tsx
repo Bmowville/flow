@@ -1,45 +1,36 @@
-import { ShieldCheck, Target, Timer } from "lucide-react";
+import { ListChecks, Target, Timer } from "lucide-react";
+import { workspaceTotals, type WorkspaceData } from "@/lib/workspace-totals";
 
-const insights = [
-  {
-    id: "insight-1",
-    title: "Signal Score",
-    value: "92",
-    detail: "Consistent activity cadence",
-    icon: ShieldCheck,
-  },
-  {
-    id: "insight-2",
-    title: "Focus Ratio",
-    value: "78%",
-    detail: "Protected deep-work blocks",
-    icon: Timer,
-  },
-  {
-    id: "insight-3",
-    title: "Pipeline Coverage",
-    value: "24 initiatives",
-    detail: "12 active, 8 queued, 4 planned",
-    icon: Target,
-  },
-];
-
-type InsightStripProps = {
-  lastUpdated?: Date;
-};
-
-export function InsightStrip({ lastUpdated }: InsightStripProps) {
-  const updatedLabel = lastUpdated
-    ? `Updated ${lastUpdated.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
-    : "Updated just now";
+export function InsightStrip({ workspace }: { workspace: WorkspaceData }) {
+  const totals = workspaceTotals(workspace);
+  const insights = [
+    {
+      title: "Open tasks",
+      value: totals.open,
+      detail: totals.completed + " completed in this workspace",
+      icon: ListChecks,
+    },
+    {
+      title: "Scheduled focus time",
+      value: totals.scheduledMinutes + " min",
+      detail: totals.blocks + (totals.blocks === 1 ? " saved block" : " saved blocks"),
+      icon: Timer,
+    },
+    {
+      title: "Pipeline roles",
+      value: totals.roles,
+      detail: totals.active + " in the active stage",
+      icon: Target,
+    },
+  ];
 
   return (
-    <section className="grid gap-4 md:grid-cols-3">
+    <section aria-label="Workspace totals" className="grid gap-4 md:grid-cols-3">
       {insights.map((insight) => {
         const Icon = insight.icon;
         return (
-          <div
-            key={insight.id}
+          <article aria-label={insight.title}
+            key={insight.title}
             className="rounded-2xl border border-white/10 bg-white/80 p-4 shadow-sm dark:bg-slate-950/60"
           >
             <div className="flex items-center justify-between">
@@ -58,10 +49,7 @@ export function InsightStrip({ lastUpdated }: InsightStripProps) {
             <p className="mt-3 text-sm text-slate-500 dark:text-slate-300">
               {insight.detail}
             </p>
-            <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">
-              {updatedLabel}
-            </p>
-          </div>
+          </article>
         );
       })}
     </section>

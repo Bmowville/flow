@@ -8,6 +8,10 @@ SignalBoard is a live, full-stack productivity dashboard with database-backed wo
 
 **Live deployment:** https://flow-azure-beta.vercel.app
 
+## Workspace totals
+
+The home page counts open tasks and pipeline roles and adds up scheduled focus minutes in the selected workspace. The totals include all saved records, even when a search narrows the list below. Scheduled minutes measure planned time. The sample widgets are kept in a separate, collapsed section.
+
 ## Highlights
 - Multi-tenant workspace UI with activity timeline and priority tasks
 - Workspace switcher persisted per user
