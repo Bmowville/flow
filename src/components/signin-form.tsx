@@ -27,11 +27,11 @@ export function SignInForm({ showGitHub }: SignInFormProps) {
   return (
     <div className="w-full max-w-md space-y-6 rounded-2xl border border-white/10 bg-white/80 p-6 shadow-lg dark:bg-slate-950/70">
       <div>
-        <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
-          Welcome to SignalBoard
-        </h1>
+        <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">
+          Try the workspace
+        </h2>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-300">
-          Authenticate to explore the dashboard.
+          The demo details are filled in. Anyone using this demo can see changes.
         </p>
       </div>
 
@@ -48,7 +48,7 @@ export function SignInForm({ showGitHub }: SignInFormProps) {
 
       <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-400">
         <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-        Seeded account
+        Demo account
         <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
       </div>
 
@@ -91,12 +91,12 @@ export function SignInForm({ showGitHub }: SignInFormProps) {
           )}
           disabled={isLoading}
         >
-          {isLoading ? "Signing in..." : "Enter workspace"}
+          {isLoading ? "Signing in..." : "Open demo workspace"}
         </button>
       </form>
 
       <p className="text-xs text-slate-500 dark:text-slate-400">
-        Seeded access uses <strong>ops@signalboard.local</strong> / <strong>signalboard</strong>.
+        Please keep personal or confidential information out of the demo.
       </p>
     </div>
   );

@@ -51,7 +51,7 @@ export function Header({ searchQuery, onSearchChange, displayName, onOpenAbout }
           {displayName || "Avery Morgan"}
         </div>
         <span
-          title="Signed in with the seeded account"
+          title="Signed in with the demo account"
           className="rounded-full border border-white/10 bg-white/70 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500 shadow-sm dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300"
         >
           Sample

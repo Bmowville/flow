@@ -16,11 +16,10 @@ export default async function SignInPage() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10">
         <div className="max-w-xl text-center">
           <h1 className="text-3xl font-semibold text-slate-900 dark:text-white">
-            SignalBoard authentication
+            SignalBoard
           </h1>
           <p className="mt-3 text-sm text-slate-500 dark:text-slate-300">
-            Workspace analytics with seeded account access. Use GitHub OAuth
-            or the seeded credentials to open the dashboard.
+            Explore tasks, focus time and team activity in a shared demo workspace.
           </p>
         </div>
         <SignInForm showGitHub={showGitHub} />
